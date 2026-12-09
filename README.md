@@ -7,6 +7,7 @@ An enterprise-grade government subsidy and grant lifecycle management platform b
 ## Table of Contents
 
 - [Key Capabilities & Lifecycle](#key-capabilities--lifecycle)
+- [Architecture & Flow Diagrams](#architecture--flow-diagrams)
 - [Technology Stack](#technology-stack)
 - [Project Structure](#project-structure)
 - [User Roles & Access Control](#user-roles--access-control)
@@ -35,6 +36,64 @@ AnudanSetu enforces a complete, auditable 12-stage subsidy workflow:
 10. **Compliance & Utilization Proof** — Beneficiaries and field officers submit utilization proofs / certificates before releasing subsequent tranches; overdue checks suspend non-compliant instalments.
 11. **Public Application Tracking** — Unauthenticated tracking endpoint (`POST /api/public/track`) for citizens to monitor application status and next steps.
 12. **Analytics, GIS Telemetry & Audit Dossier** — Scheme-level analytics, 36-district Maharashtra GIS telemetry rollup, and statutory security audit dossier reporting.
+
+---
+
+## Architecture & Flow Diagrams
+
+### System Architecture
+
+```mermaid
+flowchart TB
+    subgraph Clients["Client & External Layer"]
+        SPA["Vanilla JS SPA\n(index.html + app.js)"]
+        Public["Public Citizen Portal\n(/api/public/track)"]
+        Ext["External Treasury / Systems\n(X-API-Key)"]
+    end
+
+    subgraph App["Spring Boot 4.1.2 (Embedded Tomcat)"]
+        Sec["Spring Security Layer\nStateless HS256 JWT | LoginRateLimiter | CurrentUser"]
+
+        subgraph Domain["REST Controllers & Domain Services"]
+            S1["Scheme, Rules & Budget\n(Scheme / Rule / Budget)"]
+            S2["Intake, Docs & Scoring\n(Beneficiary / Application / Document / Scoring)"]
+            S3["Verification & Review\n(Field Verification / District Review)"]
+            S4["Finance & Treasury\n(Finance / Disbursement / ISO 20022 Treasury)"]
+            S5["Compliance & Insights\n(Compliance / GIS / Analytics)"]
+        end
+
+        Data["Spring Data JPA & JdbcTemplate\n(Pessimistic Locking & Audit Trail)"]
+    end
+
+    DB[("PostgreSQL Database\nFlyway Migrations V1–V14")]
+
+    SPA -->|HTTPS / JWT| Sec
+    Public -->|No Auth| Sec
+    Ext -->|X-API-Key| Sec
+    Sec --> Domain
+    Domain --> Data
+    Data -->|JDBC| DB
+```
+
+### Subsidy & Grant Lifecycle Flow
+
+```mermaid
+flowchart LR
+    A["1. Scheme & Budget\n(DRAFT -> ACTIVE)"] --> B["2. Beneficiary & Intake\n(Docs + SHA-256)"]
+    B --> C["3. Automated\nEligibility Scoring"]
+    C --> D["4. Field\nVerification"]
+    D --> E{"5. District\nReview"}
+    E -->|RETURN| B
+    E -->|REJECT| R["Closed / Rejected"]
+    E -->|APPROVE| F["6. Finance Sanction\n& Budget Commit"]
+    F --> G["7. Instalment\nSchedule"]
+    G --> H["8. Treasury Disbursement\n(Simulated / ISO 20022)"]
+    H -->|NACK Return| F
+    H -->|Settled| I["9. Compliance &\nUtilization Proof"]
+    I -->|Verified & More Tranches| H
+    I -->|Overdue| S["Suspended"]
+    I -->|Final Tranche Done| Z["Grant Completed"]
+```
 
 ---
 
