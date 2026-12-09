@@ -6,7 +6,7 @@ import java.util.List;
 
 /**
  * DTO summarizing the outcome of a bank clearing return ingestion batch.
- * Lead Author: Yash Shrimali (Group 2 Lead System Architect & Sole Developer)
+ * Author: Selvamani M
  */
 public class BankSettlementResultDto {
     private String batchMessageId;

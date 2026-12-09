@@ -135,7 +135,7 @@ public class TreasuryAndGisIntegrationTest {
                 .andExpect(jsonPath("$.totalControlsVerified").value(14))
                 .andExpect(jsonPath("$.controlsPassed").value(14))
                 .andExpect(jsonPath("$.certificationStatus").value("CERTIFIED_SECURE"))
-                .andExpect(jsonPath("$.signoffOfficer").value("Yash Shrimali, Lead System Architect & Sole Full-Stack Developer"))
+                .andExpect(jsonPath("$.signoffOfficer").value("Selvamani M, Full-Stack Developer"))
                 .andExpect(jsonPath("$.hmacAuditRootHash").exists());
     }
 }

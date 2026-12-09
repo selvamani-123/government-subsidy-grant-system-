@@ -6,7 +6,7 @@ import java.time.Instant;
 /**
  * DTO representing an electronic banking settlement return (ACK / NACK)
  * processed via RBI / PFMS 2.0 / NPCI APBS Clearing Interchange.
- * Lead Author: Yash Shrimali (Group 2 Lead System Architect & Sole Developer)
+ * Author: Selvamani M
  */
 public class BankSettlementReturnDto {
     private String batchMessageId;

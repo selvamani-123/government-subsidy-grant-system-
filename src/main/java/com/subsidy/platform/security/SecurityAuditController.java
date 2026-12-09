@@ -22,7 +22,7 @@ public class SecurityAuditController {
                 14,
                 14,
                 "CERTIFIED_SECURE",
-                "Yash Shrimali, Lead System Architect & Sole Full-Stack Developer",
+                "Selvamani M, Full-Stack Developer",
                 "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
                 Instant.now()
         );

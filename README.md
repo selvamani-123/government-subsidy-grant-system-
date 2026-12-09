@@ -118,8 +118,7 @@ government-subsidy-grant-system/
 │   ├── database/
 │   │   └── schema-complete.sql             # Consolidated PostgreSQL schema script
 │   ├── engineering/                        # Phase 1–5 implementation, security, DB, API & test reports
-│   ├── report/                             # Priority contribution plan PDF
-│   └── repository-audit/                   # Detailed baseline audit reports (00–13)
+│   └── repository-audit/                   # Detailed baseline audit reports
 ├── src/
 │   ├── main/
 │   │   ├── java/com/subsidy/platform/

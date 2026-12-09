@@ -2,11 +2,10 @@
 
 **Platform:** Government Subsidy & Grant Disbursement Tracking System (GSDTS)  
 **Edition:** Sovereign Treasury ISO 20022 Banking Interchange, 36-District GIS Geointelligence & Statutory Security Dossier Edition  
-**Lead System Architect & Sole Full-Stack Developer:** Yash Shrimali (Group 2 Lead)  
+**Developer:** Selvamani M (Individual Project)  
 **Technical Mentor:** Evans (`springboardmentor5076@gmail.com`)  
 **Production Baseline:** Milestone v3.1.0 Production Verified  
-**Date:** November 15, 2026  
-**Live Production Deliverables:** [Deliverables Hub](https://yash-shrimali-gsdts-deliverables.vercel.app/index.html) &bull; [Dev Console](https://yash-shrimali-gsdts-deliverables.vercel.app/dev-console.html) &bull; [Citizen Portal](https://yash-shrimali-gsdts-deliverables.vercel.app/citizen-portal.html) &bull; [Field Studio](https://yash-shrimali-gsdts-deliverables.vercel.app/field-portal.html) &bull; [Feature Spec](https://yash-shrimali-gsdts-deliverables.vercel.app/Comprehensive_System_Feature_Documentation.html)
+**Date:** November 15, 2026
 
 ---
 
@@ -92,14 +91,4 @@ flowchart TD
 | `TreasuryAndGisIntegrationTest` | ISO 20022 XML generation, NACK rollback, 36-district GIS telemetry & CERT-In dossier | 4 | **PASSED** |
 | **Total Build Verification** | **`mvn test` (Maven 3.9.6 on Java 24)** | **26** | **100% BUILD SUCCESS** |
 
----
 
-## 4. Multi-Directory Synchronization & Cloud Verification
-
-All changes have been synchronized across all 4 project directories and deployed to production:
-1. `Desktop/INFOSYS PROJECT/docs` & `gsdts-backend/src`
-2. `gsdts-backend/src/main/resources/static`
-3. `Downloads/INFOSYS PROJECT`
-4. `Desktop/GSDTS-DELIVERABLES` (Vercel Production Repository)
-
-**Cloud Verification Status:** All 13 production deliverables verified **HTTP 200 OK** on `https://yash-shrimali-gsdts-deliverables.vercel.app/`.

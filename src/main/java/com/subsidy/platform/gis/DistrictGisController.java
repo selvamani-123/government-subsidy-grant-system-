@@ -12,7 +12,7 @@ import java.util.Map;
  * Exposes live district telemetry, budgetary utilization, and agrarian distress indicators
  * for executive dashboards and citizen RTI Section 4(1)(b) transparency disclosures.
  * 
- * Lead Author: Yash Shrimali (Group 2 Lead System Architect & Sole Developer)
+ * Author: Selvamani M
  */
 @RestController
 @RequestMapping("/api/v1/gis/districts")

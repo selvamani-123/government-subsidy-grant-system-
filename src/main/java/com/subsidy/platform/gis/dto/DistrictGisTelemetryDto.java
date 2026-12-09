@@ -6,7 +6,7 @@ import java.time.Instant;
 /**
  * DTO representing geospatial, demographic, and budgetary telemetry
  * for a Maharashtra administrative district.
- * Lead Author: Yash Shrimali (Group 2 Lead System Architect & Sole Developer)
+ * Author: Selvamani M
  */
 public class DistrictGisTelemetryDto {
     private String districtCode;

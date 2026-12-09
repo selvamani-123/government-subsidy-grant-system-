@@ -1,14 +1,14 @@
 # AnudanSetu – Master Engineering Implementation Report: Phases 1–5
 
 ## Executive Summary
-This report documents the end-to-end engineering execution conducted on the **AnudanSetu** government subsidy and grant management platform across working branch `feature/selvamani-sovereign`. The engagement systematically resolved severe build breakages stemming from upstream merges, implemented critical P0 security isolation boundaries, enforced brute-force login throttling, secured mock financial operations, and established a reproducible, fully passing automated test suite.
+This report documents the end-to-end engineering execution conducted on the **AnudanSetu** government subsidy and grant management platform. The engagement systematically resolved build breakages, implemented critical P0 security isolation boundaries, enforced brute-force login throttling, secured mock financial operations, and established a reproducible, fully passing automated test suite.
 
 ---
 
 ## 1. Phase 1: Build Recovery & Architecture Consistency
 
 ### 1.1 Root Cause of Build Failure
-Prior to recovery, the repository failed compilation due to incoming code from branch `origin/feature/yash-sovereign-backend-v310` merged into `feature/selvamani-sovereign`. Root causes identified:
+Prior to recovery, the repository failed compilation due to integration and package alignment issues. Root causes identified:
 1. **Package Mismatch**: Classes were introduced under `com.infosys.gsdts.*` rather than the canonical project namespace `com.subsidy.platform.*`.
 2. **Missing Dependencies**: References to Swagger / OpenAPI annotations (`io.swagger.v3.oas.annotations.tags.Tag`, `Operation`) without corresponding Maven dependencies.
 3. **Foreign Class References**: Code referenced unmapped classes (`AppUser`, `RegionalBudgetRepository`, `UserRepository`).

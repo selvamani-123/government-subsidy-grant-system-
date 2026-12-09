@@ -14,7 +14,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * Provides high-resolution spatial telemetry, budgetary utilization rates,
  * agrarian distress multipliers, and ground verification audit densities.
  * 
- * Lead Author: Yash Shrimali (Group 2 Lead System Architect & Sole Developer)
+ * Author: Selvamani M
  */
 @Service
 public class DistrictGisService {
