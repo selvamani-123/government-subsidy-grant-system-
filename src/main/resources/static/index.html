@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AnudanSetu | Subsidy &amp; Grant Disbursement Tracking</title>
+    <meta name="description" content="AnudanSetu tracks subsidy applications from registration to the last instalment, with scoring, field verification, two-level approval and a full audit trail.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%232e2c7a'/%3E%3Cpath d='M8 31c5-11 27-11 32 0' stroke='%23f47b20' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M6 35h36' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="topline" aria-hidden="true"></div>
+<div class="util-bar">
+    <div class="wrap">
+        <div class="demo"><b>DEMO</b></div>
+        <div class="a11y" aria-label="Accessibility options">
+            <button type="button" data-fs="sm" aria-label="Decrease text size">A-</button>
+            <button type="button" data-fs="md" aria-label="Normal text size" aria-pressed="true">A</button>
+            <button type="button" data-fs="lg" aria-label="Increase text size">A+</button>
+            <span class="sep" aria-hidden="true"></span>
+            <button type="button" id="contrast" aria-pressed="false">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+                High contrast
+            </button>
+        </div>
+    </div>
+</div>
+
+<header class="site-header">
+    <div class="wrap">
+        <a class="brand" href="/" aria-label="AnudanSetu home">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+                <rect width="48" height="48" rx="12" fill="#2e2c7a"/>
+                <path d="M8 31c5-11 27-11 32 0" stroke="#f47b20" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <path d="M15 31v-5M24 31v-8M33 31v-5" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M6 35h36" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="24" cy="14" r="2.6" fill="#f47b20"/>
+            </svg>
+            <span class="wordmark">
+        <span class="hi" lang="hi">अनुदान सेतु</span>
+        <span class="name"><span class="a">Anudan</span><span class="s">Setu</span></span>
+        <span class="tag">Bridging grants to every beneficiary</span>
+      </span>
+        </a>
+        <div id="user-card" class="user-card" hidden>
+            <div class="meta">
+                <span class="name" id="user-name"></span>
+                <span class="role" id="user-role"></span>
+            </div>
+            <div class="bell-wrap">
+                <button id="bell" class="bell" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="notif-panel" aria-label="Notifications">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                    <span id="bell-count" class="bell-count" hidden></span>
+                </button>
+                <div id="notif-panel" class="notif-panel" role="region" aria-label="Notifications" hidden></div>
+            </div>
+            <div class="avatar" id="user-initials" aria-hidden="true"></div>
+            <button id="sign-out" class="btn quiet sm" type="button">Sign out</button>
+        </div>
+    </div>
+</header>
+
+<nav id="mainnav" class="mainnav" aria-label="Main menu" hidden>
+    <div class="wrap" id="nav-items"></div>
+</nav>
+
+<div id="ticker" class="ticker" hidden>
+    <div class="wrap">
+        <span class="ticker-label">Latest updates</span>
+        <div class="ticker-track"><div class="ticker-items" id="ticker-items"></div></div>
+    </div>
+</div>
+
+<main id="main" class="page" tabindex="-1">
+    <div class="wrap" id="view"></div>
+</main>
+
+<footer class="site-footer">
+    <div class="wrap cols">
+        <div>
+            <div class="brandline">
+                <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#ffffff22"/><path d="M8 31c5-11 27-11 32 0" stroke="#f47b20" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M6 35h36" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+                AnudanSetu
+            </div>
+            <p>Every subsidy application, from registration to the last instalment, with eligibility scoring, field verification, two-level approval and a complete audit trail.</p>
+        </div>
+        <div>
+            <h3>Help</h3>
+            <p>For login or access problems, contact your District Agriculture Office.</p>
+            <p>Office hours: Monday to Friday, 10:00 to 17:30</p>
+        </div>
+        <div>
+            <h3>Data and privacy</h3>
+            <p>National ID numbers are stored only as a one-way hash and shown masked.</p>
+            <p>Every action is recorded and cannot be edited or deleted.</p>
+        </div>
+    </div>
+    <div class="bottom">
+        <div class="wrap">
+            <span>AnudanSetu, a student project built with Java 26, Spring Boot 4 and PostgreSQL. Not affiliated with any Government department.</span>
+            <span id="footer-updated"></span>
+        </div>
+    </div>
+</footer>
+
+<div id="modal-root"></div>
+<div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+
+<script src="/js/app.js"></script>
+</body>
+</html>
